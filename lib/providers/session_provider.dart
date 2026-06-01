@@ -9,7 +9,7 @@ class SessionListNotifier
   SessionListNotifier(this._ref) : super(const AsyncValue.loading());
 
   Future<void> loadSessions() async {
-    final conn = _ref.read(connectionProvider);
+    final conn = _ref.read(connectionProvider.notifier);
     if (conn.apiService == null) {
       state = AsyncValue.error('Not connected', StackTrace.current);
       return;
@@ -25,7 +25,7 @@ class SessionListNotifier
   }
 
   Future<SessionInfo?> createSession(String name, String workDir) async {
-    final conn = _ref.read(connectionProvider);
+    final conn = _ref.read(connectionProvider.notifier);
     if (conn.apiService == null) return null;
 
     try {
@@ -39,7 +39,7 @@ class SessionListNotifier
   }
 
   Future<void> deleteSession(String id) async {
-    final conn = _ref.read(connectionProvider);
+    final conn = _ref.read(connectionProvider.notifier);
     if (conn.apiService == null) return;
 
     try {

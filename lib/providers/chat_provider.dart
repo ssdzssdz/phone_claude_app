@@ -11,7 +11,7 @@ class ChatNotifier extends StateNotifier<List<ChatMessage>> {
   ChatNotifier(this.sessionId, this._ref) : super([]);
 
   void connectAndListen() {
-    final conn = _ref.read(connectionProvider);
+    final conn = _ref.read(connectionProvider.notifier);
     if (conn.wsService == null) return;
 
     conn.wsService!.connect(sessionId);
@@ -35,7 +35,7 @@ class ChatNotifier extends StateNotifier<List<ChatMessage>> {
               content: blocks.last.content + content,
             );
           } else {
-            blocks.add(const MessageBlock(
+            blocks.add(MessageBlock(
               type: BlockType.markdown,
               content: content,
             ));
@@ -82,7 +82,7 @@ class ChatNotifier extends StateNotifier<List<ChatMessage>> {
   }
 
   void sendMessage(String text) {
-    final conn = _ref.read(connectionProvider);
+    final conn = _ref.read(connectionProvider.notifier);
     if (conn.wsService == null) return;
 
     state = [
@@ -91,7 +91,9 @@ class ChatNotifier extends StateNotifier<List<ChatMessage>> {
         id: DateTime.now().millisecondsSinceEpoch.toString(),
         sessionId: sessionId,
         role: 'user',
-        blocks: [const MessageBlock(type: BlockType.markdown, content: text)],
+        blocks: [
+          MessageBlock(type: BlockType.markdown, content: text)
+        ],
         timestamp: DateTime.now().millisecondsSinceEpoch ~/ 1000,
       ),
     ];
@@ -100,7 +102,7 @@ class ChatNotifier extends StateNotifier<List<ChatMessage>> {
   }
 
   void interrupt() {
-    final conn = _ref.read(connectionProvider);
+    final conn = _ref.read(connectionProvider.notifier);
     conn.wsService?.interruptSession(sessionId);
   }
 

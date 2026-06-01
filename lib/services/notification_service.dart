@@ -14,7 +14,7 @@ class NotificationService {
       sound: true,
     );
 
-    final token = await _fcm.getToken();
+    await _fcm.getToken();
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {});
 

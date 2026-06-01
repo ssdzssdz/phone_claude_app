@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../models/message.dart';
 import '../providers/chat_provider.dart';
 import '../widgets/file_browser_sheet.dart';
 

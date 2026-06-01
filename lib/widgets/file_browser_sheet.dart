@@ -24,7 +24,7 @@ class _FileBrowserSheetState extends ConsumerState<FileBrowserSheet> {
 
   Future<void> _loadDirectory(String path) async {
     setState(() => _loading = true);
-    final conn = ref.read(connectionProvider);
+    final conn = ref.read(connectionProvider.notifier);
     if (conn.apiService == null) return;
 
     try {
